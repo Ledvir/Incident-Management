@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -19,6 +20,12 @@ Route::middleware('auth')->group(function () {
 
 Route::get('/report', function () {
     return view('report');
+})->middleware('auth');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/users', [UserController::class, 'index']);
+    Route::get('/projecs', [ProjectController::class, 'index']);
+    Route::get('/config', [ConfigurationController::class, 'index']);
 });
 
 require __DIR__.'/auth.php';
