@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Middleware\Admin;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -22,7 +23,7 @@ Route::get('/report', function () {
     return view('report');
 })->middleware('auth');
 
-Route::middleware('auth')->group(function () {
+Route::middleware([Admin::class])->group(function () {
     Route::get('/users', [UserController::class, 'index']);
     Route::get('/projecs', [ProjectController::class, 'index']);
     Route::get('/config', [ConfigurationController::class, 'index']);
