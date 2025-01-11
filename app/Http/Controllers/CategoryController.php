@@ -63,10 +63,16 @@ class CategoryController extends Controller
         //
     }
 
-    public function report() {
+    public function getReport() 
+    {
         // $project = Project::find(1);
         // $categories = $project->categories;
         $categories = Category::where('project_id', 1)->get();
         return view('report')->with(compact('categories'));
+    }
+
+    public function postResport()
+    {
+        
     }
 }

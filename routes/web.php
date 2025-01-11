@@ -20,16 +20,17 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
+require __DIR__.'/auth.php';
+
 Route::get('/report', function () {
     return view('report');
 });
 
-Route::get('/report', [CategoryController::class, 'report']);
+Route::get('/report', [CategoryController::class, 'getReport']);
+Route::post('/report', [CategoryController::class, 'postReport']);
 
 Route::middleware([Admin::class])->group(function () {
     Route::get('/users', [UserController::class, 'index']);
     Route::get('/projecs', [ProjectController::class, 'index']);
     Route::get('/config', [ConfigurationController::class, 'index']);
 });
-
-require __DIR__.'/auth.php';
