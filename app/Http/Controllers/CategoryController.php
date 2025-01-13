@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Category;
+use App\Models\Incident;
 use Illuminate\Http\Request;
 
 class CategoryController extends Controller
@@ -71,8 +72,19 @@ class CategoryController extends Controller
         return view('report')->with(compact('categories'));
     }
 
-    public function postResport()
+    public function postReport(Request $request)
     {
-        
+        // dd($request->all());
+        $incident = new Incident;
+ 
+        $incident->category_id = $request->category_id;
+        $incident->description = $request->description;
+        $incident->severity = $request->severity;
+        $incident->title = $request->title;
+        $incident->client_id = auth()->user()->id;
+ 
+        $incident->save();
+ 
+        return redirect('/report');
     }
 }

@@ -12,13 +12,13 @@
                     <form action="" class="space-y-3" method="POST">
                         @csrf
                         <div class="sm:col-span-3">
-                            <x-input-label for="category" :value="__('Category')" />
+                            <x-input-label for="category_id" :value="__('Category')" />
                             <div class="mt-2 grid grid-cols-1">
-                                <select id="category" name="category" autocomplete="category-name"
+                                <select id="category_id" name="category_id" autocomplete="category_id"
                                     class="col-start-1 row-start-1 w-full appearance-none rounded-md bg-white py-1.5 pl-3 pr-8 text-base text-gray-900 outline outline-1 -outline-offset-1 outline-gray-300 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6">
                                     <option value="">General</option>
                                     @foreach($categories as $category)
-                                        <option value="{{ $category->id }}">{{ $category->name }}</option>
+                                    <option value="{{ $category->id }}">{{ $category->name }}</option>
                                     @endforeach
                                 </select>
                             </div>
@@ -38,7 +38,7 @@
 
                         <div>
                             <x-input-label for="title" :value="__('Title')" />
-                            <x-text-input id="title" class="block mt-1 w-full" type="text" title="title"
+                            <x-text-input id="title" class="block mt-1 w-full" type="text" title="title" name="title"
                                 :value="old('title')" required autofocus autocomplete="title" />
                         </div>
 
