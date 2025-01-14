@@ -15,14 +15,16 @@
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         {{ __('Dashboard') }}
                     </x-nav-link>
+                    @if (!auth()->user()->isClient)
                     <x-nav-link href="#" :active="request()->routeIs('see-incident')">
                         {{ __('See Incidents') }}
                     </x-nav-link>
+                    @endif
                     <x-nav-link :href="route('report')" :active="request()->routeIs('report')">
                         {{ __('Report Incident') }}
                     </x-nav-link>
 
-                    @if (auth()->user()->role == 0)
+                    @if (auth()->user()->isAdmin)
                     <div class="hidden sm:flex sm:items-center sm:ms-6">
                         <x-dropdown align="right" width="48">
                             <x-slot name="trigger">
