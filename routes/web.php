@@ -26,7 +26,7 @@ Route::get('/report', function () {
     return view('report');
 });
 
-Route::get('/report', [CategoryController::class, 'getReport']);
+Route::get('/report', [CategoryController::class, 'getReport'])->name('report');
 Route::post('/report', [CategoryController::class, 'postReport']);
 
 Route::middleware([Admin::class])->group(function () {

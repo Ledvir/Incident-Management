@@ -18,9 +18,11 @@
                     <x-nav-link href="#" :active="request()->routeIs('see-incident')">
                         {{ __('See Incidents') }}
                     </x-nav-link>
-                    <x-nav-link href="/report" :active="request()->routeIs('report')">
+                    <x-nav-link :href="route('report')" :active="request()->routeIs('report')">
                         {{ __('Report Incident') }}
-                    </x-nav-link>                    
+                    </x-nav-link>
+
+                    @if (auth()->user()->role == 0)
                     <div class="hidden sm:flex sm:items-center sm:ms-6">
                         <x-dropdown align="right" width="48">
                             <x-slot name="trigger">
@@ -54,6 +56,7 @@
                             </x-slot>
                         </x-dropdown>
                     </div>
+                    @endif
                 </div>
             </div>
 
