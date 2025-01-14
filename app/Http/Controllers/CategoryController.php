@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Category;
 use App\Models\Incident;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class CategoryController extends Controller
 {
@@ -74,7 +75,16 @@ class CategoryController extends Controller
 
     public function postReport(Request $request)
     {
-        // dd($request->all());
+        $validated = $request->validate([
+            'category_id' => 'nullable|exists:categories,id',
+            'severity' => [
+                'required',
+                Rule::in(['M', 'N', 'H']),
+            ],
+            'title' => 'required|min:5',
+            'description' => 'required|min:15',
+        ]);        
+
         $incident = new Incident;
  
         $incident->category_id = $request->category_id;
