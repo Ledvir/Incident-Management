@@ -10,6 +10,14 @@
                     </a>
                 </div>
 
+                <form action="" class="flex items-center space-x-4 sm:ms-6">
+                    <div class="">
+                        <select name="" id="" class="">
+                            <option value="">Project A</option>
+                        </select>
+                    </div>
+                </form>
+
                 <!-- Navigation Links -->
                 <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
