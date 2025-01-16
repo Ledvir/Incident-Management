@@ -15,6 +15,8 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->string('description');
+            $table->date('start_date')->nullable();
+            $table->softDeletes();
             $table->timestamps();
         });
     }

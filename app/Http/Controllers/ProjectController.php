@@ -6,60 +6,56 @@ use App\Models\Project;
 use Illuminate\Http\Request;
 
 class ProjectController extends Controller
-{
-    /**
-     * Display a listing of the resource.
-     */
+{    
     public function index()
     {
-        //
+        $projects = Project::withTrashed()->get();
+
+        return view('admin.projects.index')->with(compact('projects'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'name' => 'required',            
+            'start_date' => 'date',
+        ]);
+
+        Project::create($request->all());
+
+        return back()->with('notification', 'The project has been registered successfully.');
+    }    
+         
+    public function edit($id)
+    {
+        $project = Project::find($id);
+
+        return view('admin.projects.edit')->with(compact('project'));
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(Project $project)
+    public function update($id, Request $request)
     {
-        //
+        $validated = $request->validate([
+            'name' => 'required',
+            'start_date' => 'date',
+        ]);
+
+        $flight = Project::find($id)->update($request->all());        
+
+        return back()->with('notification', 'The project has been updated successfully.');
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Project $project)
+    public function delete($id)
     {
-        //
+        Project::find($id)->delete();
+
+        return back()->with('notification', 'The project has been successfully disabled.');
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, Project $project)
+    public function restore($id)
     {
-        //
-    }
+        Project::withTrashed()->find($id)->restore();
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Project $project)
-    {
-        //
+        return back()->with('notification', 'The project has been successfully enabled.');
     }
 }

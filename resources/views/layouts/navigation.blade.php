@@ -56,11 +56,11 @@
                                     {{ __('Users') }}
                                 </x-dropdown-link>
 
-                                <x-dropdown-link :href="route('profile.edit')">
+                                <x-dropdown-link href="/projects">
                                     {{ __('Projects') }}
                                 </x-dropdown-link>
 
-                                <x-dropdown-link :href="route('profile.edit')">
+                                <x-dropdown-link href="">
                                     {{ __('Configuration') }}
                                 </x-dropdown-link>
                             </x-slot>
