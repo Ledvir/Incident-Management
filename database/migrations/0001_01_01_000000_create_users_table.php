@@ -19,6 +19,7 @@ return new class extends Migration
             $table->string('password');
             $table->smallInteger('role')->default(2); // 0: Admin | 1: Support | 2: Client
             $table->rememberToken();
+            $table->softDeletes();
             $table->timestamps();
         });
 

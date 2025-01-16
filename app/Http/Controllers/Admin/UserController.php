@@ -63,4 +63,12 @@ class UserController extends Controller
         
         return back()->with('notification', 'User updated successfully.');
     }
+
+    public function delete($id)
+    {
+        $user = User::find($id);
+        $user->delete();
+
+        return back()->with('notification', 'The user has been successfully unsubscribed.');
+    }
 }

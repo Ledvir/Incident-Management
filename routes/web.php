@@ -34,6 +34,7 @@ Route::middleware([Admin::class])->group(function () {
     Route::post('/users', [UserController::class, 'store']);
     Route::get('/user/{id}', [UserController::class, 'edit']);
     Route::post('/user/{id}', [UserController::class, 'update']);
+    Route::get('/user/{id}/delete', [UserController::class, 'delete']);
 
     Route::get('/projecs', [ProjectController::class, 'index']);
     Route::get('/config', [ConfigurationController::class, 'index']);
