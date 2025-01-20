@@ -16,22 +16,18 @@ class CategorySeeder extends Seeder
         DB::table('categories')->insert([
             [
                 'name' => 'Category A1',
-                'description' => '',
                 'project_id' => 1,
             ],
             [
                 'name' => 'Category A2',
-                'description' => '',
                 'project_id' => 1,
             ],
             [
                 'name' => 'Category B1',
-                'description' => '',
                 'project_id' => 2,
             ],
             [
                 'name' => 'Category B2',
-                'description' => '',
                 'project_id' => 2,
             ]
         ]);

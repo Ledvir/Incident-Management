@@ -1,9 +1,10 @@
 <?php
 
+use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\LevelController;
+use App\Http\Controllers\Admin\ProjectController;
 use App\Http\Controllers\Admin\UserController;
-use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\ProjectController;
 use App\Http\Middleware\Admin;
 use Illuminate\Support\Facades\Route;
 
@@ -31,14 +32,14 @@ Route::get('/report', [CategoryController::class, 'getReport'])->name('report');
 Route::post('/report', [CategoryController::class, 'postReport']);
 
 Route::middleware([Admin::class])->group(function () {
-    // Users
+    // User
     Route::get('/users', [UserController::class, 'index']);
     Route::post('/users', [UserController::class, 'store']);
     Route::get('/user/{id}', [UserController::class, 'edit']);
     Route::post('/user/{id}', [UserController::class, 'update']);
     Route::get('/user/{id}/delete', [UserController::class, 'delete']);
 
-    // Projects
+    // Project
     Route::get('/projects', [ProjectController::class, 'index']);
     Route::post('/projects', [ProjectController::class, 'store']);
     Route::get('/project/{id}', [ProjectController::class, 'edit']);
@@ -46,6 +47,15 @@ Route::middleware([Admin::class])->group(function () {
     Route::get('/project/{id}/delete', [ProjectController::class, 'delete']);
     Route::get('/project/{id}/restore', [ProjectController::class, 'restore']);
 
-    Route::get('/projecs', [ProjectController::class, 'index']);
+    // Category
+    Route::post('/categories', [CategoryController::class, 'store']);
+    Route::post('/category/edit', [CategoryController::class, 'update']);
+    Route::get('/category/{id}/delete', [CategoryController::class, 'delete']);
+
+    // Level
+    Route::post('/levels', [LevelController::class, 'store']);
+    Route::post('/level/edit', [LevelController::class, 'update']);
+    Route::get('/level/{id}/delete', [LevelController::class, 'delete']);
+
     Route::get('/config', [ConfigurationController::class, 'index']);
 });
