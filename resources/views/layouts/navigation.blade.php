@@ -12,9 +12,9 @@
 
                 <form action="" class="flex items-center space-x-4 sm:ms-6">
                     <div class="">
-                        <select name="" id="" class="">
+                        <select name="" id="list-of-projects" class="">
                             @foreach(auth()->user()->listOfProjects as $project)
-                                <option value="{{ $project->id }}">{{ $project->name }}</option>
+                                <option value="{{ $project->id }}" @if($project->id==auth()->user()->selected_project_id) selected @endif>{{ $project->name }}</option>
                             @endforeach
                         </select>
                     </div>

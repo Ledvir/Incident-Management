@@ -28,6 +28,8 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
+        $this->authenticated();
+
         return redirect()->intended(route('dashboard', absolute: false));
     }
 
@@ -43,5 +45,19 @@ class AuthenticatedSessionController extends Controller
         $request->session()->regenerateToken();
 
         return redirect('/');
+    }
+
+    public function authenticated()
+    {
+        $user = auth()->user();
+
+        if ($user->is_admin || $user->is_client) {
+            return;
+        }
+
+        if (! $user->selected_project_id) {
+            $user->selected_project_id = $user->projects->first()->id;
+            $user->save();
+        }
     }
 }

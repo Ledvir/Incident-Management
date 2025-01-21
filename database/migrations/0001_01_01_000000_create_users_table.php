@@ -18,6 +18,10 @@ return new class extends Migration
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->smallInteger('role')->default(2); // 0: Admin | 1: Support | 2: Client
+
+            $table->unsignedBigInteger('selected_project_id')->nullable();
+            $table->foreign('selected_project_id')->references('id')->on('projects');
+
             $table->rememberToken();
             $table->softDeletes();
             $table->timestamps();

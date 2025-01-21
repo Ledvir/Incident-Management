@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\LevelController;
 use App\Http\Controllers\Admin\ProjectController;
 use App\Http\Controllers\Admin\ProjectUserController;
 use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Middleware\Admin;
 use Illuminate\Support\Facades\Route;
@@ -28,6 +29,10 @@ require __DIR__.'/auth.php';
 Route::get('/report', function () {
     return view('report');
 });
+
+
+
+Route::get('/select/project/{id}', [HomeController::class, 'selectProject'])->middleware('auth');
 
 Route::get('/report', [CategoryController::class, 'getReport'])->name('report');
 Route::post('/report', [CategoryController::class, 'postReport']);
