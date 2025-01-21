@@ -13,7 +13,9 @@
                 <form action="" class="flex items-center space-x-4 sm:ms-6">
                     <div class="">
                         <select name="" id="" class="">
-                            <option value="">Project A</option>
+                            @foreach(auth()->user()->listOfProjects as $project)
+                                <option value="{{ $project->id }}">{{ $project->name }}</option>
+                            @endforeach
                         </select>
                     </div>
                 </form>
