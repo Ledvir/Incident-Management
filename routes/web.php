@@ -59,3 +59,7 @@ Route::middleware([Admin::class])->group(function () {
 
     Route::get('/config', [ConfigurationController::class, 'index']);
 });
+
+Route::middleware('api')->group(function () {
+    Route::get('/api/project/{id}/levels', [LevelController::class, 'byProject']);
+});

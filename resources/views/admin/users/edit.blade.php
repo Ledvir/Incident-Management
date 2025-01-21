@@ -46,6 +46,34 @@
                         </div>
                     </form>
 
+                    <div class="flex flex-wrap -mx-4 mt-3">
+                        <div class="w-full md:w-1/3 px-4">
+                            <label for="" class="block text-sm/6 font-medium text-gray-900"></label>
+                            <div class="mt-2 grid grid-cols-1">
+                                <select id="select-project" name="country" autocomplete="country-name"
+                                    class="col-start-1 row-start-1 w-full appearance-none rounded-md bg-white py-1.5 pl-3 pr-8 text-base text-gray-900 outline outline-1 -outline-offset-1 outline-gray-300 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6">
+                                    <option>Select Project</option>
+                                    @foreach($projects as $project)
+                                    <option value="{{ $project->id }}">{{ $project->name }}</option>
+                                    @endforeach
+                                </select>                                
+                            </div>
+                        </div>
+                        <div class="w-full md:w-1/3 px-4">
+                            <label for="" class="block text-sm/6 font-medium text-gray-900"></label>
+                            <div class="mt-2 grid grid-cols-1">
+                                <select id="select-level" name="country" autocomplete="country-name"
+                                    class="col-start-1 row-start-1 w-full appearance-none rounded-md bg-white py-1.5 pl-3 pr-8 text-base text-gray-900 outline outline-1 -outline-offset-1 outline-gray-300 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6">
+                                    <option>Select Level</option>
+                                </select>                                
+                            </div>
+                        </div>
+                        <div class="w-full md:w-1/3 px-4">
+                            <x-primary-button>{{ __('Assign Project') }}</x-primary-button>
+                        </div>
+                    </div>
+
+                    <p class="mt-3">Assigned Projects</p>
                     <table class="table-auto border border-gray-300 mt-4 w-full">
                         <thead>
                             <tr>

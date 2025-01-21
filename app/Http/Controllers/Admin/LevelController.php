@@ -8,6 +8,11 @@ use Illuminate\Http\Request;
 
 class LevelController extends Controller
 {
+    function byProject($id)
+    {
+        return Level::where('project_id', $id)->get();
+    }
+
     public function store(Request $request)
     {
         $validated = $request->validate([
