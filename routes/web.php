@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\LevelController;
 use App\Http\Controllers\Admin\ProjectController;
+use App\Http\Controllers\Admin\ProjectUserController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Middleware\Admin;
@@ -56,6 +57,10 @@ Route::middleware([Admin::class])->group(function () {
     Route::post('/levels', [LevelController::class, 'store']);
     Route::post('/level/edit', [LevelController::class, 'update']);
     Route::get('/level/{id}/delete', [LevelController::class, 'delete']);
+
+    // Project User
+    Route::post('/project-user', [ProjectUserController::class, 'store']);
+    Route::get('/project-user/{id}/delete', [ProjectUserController::class, 'delete']);
 
     Route::get('/config', [ConfigurationController::class, 'index']);
 });

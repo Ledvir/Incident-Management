@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Project;
+use App\Models\ProjectUser;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -41,8 +42,9 @@ class UserController extends Controller
     {
         $user = User::find($id);
         $projects = Project::all();
+        $projects_user = ProjectUser::where('user_id', $user->id)->get();
 
-        return view('admin.users.edit')->with(compact('user', 'projects'));
+        return view('admin.users.edit')->with(compact('user', 'projects', 'projects_user'));
     }
 
     public function update($id, Request $request)
