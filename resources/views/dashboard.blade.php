@@ -23,10 +23,21 @@
                                         <th class="border border-gray-300 px-4 py-2">Severity</th>
                                         <th class="border border-gray-300 px-4 py-2">Status</th>
                                         <th class="border border-gray-300 px-4 py-2">Creation Date</th>
-                                        <th class="border border-gray-300 px-4 py-2">Summary</th>
+                                        <th class="border border-gray-300 px-4 py-2">Title</th>
                                     </tr>
                                 </thead>
-                                <tbody id="dashboard_my_incidents" class="text-gray-700"></tbody>
+                                <tbody id="dashboard_my_incidents" class="text-gray-700">
+                                    @foreach($my_incidents as $incident)
+                                        <tr>
+                                            <td>{{ $incident->id }}</td>
+                                            <td>{{ $incident->category->name }}</td>
+                                            <td>{{ $incident->severityFull }}</td>
+                                            <td>{{ $incident->id }}</td>
+                                            <td>{{ $incident->created_at }}</td>
+                                            <td>{{ $incident->titleShort }}</td>
+                                        </tr>
+                                    @endforeach
+                                </tbody>
                             </table>
                         </div>
                     </div>
@@ -44,18 +55,32 @@
                                         <th class="border border-gray-300 px-4 py-2">Severity</th>
                                         <th class="border border-gray-300 px-4 py-2">Status</th>
                                         <th class="border border-gray-300 px-4 py-2">Creation Date</th>
-                                        <th class="border border-gray-300 px-4 py-2">Summary</th>
+                                        <th class="border border-gray-300 px-4 py-2">Title</th>
                                         <th class="border border-gray-300 px-4 py-2">Option</th>
                                     </tr>
                                 </thead>
-                                <tbody id="dashboard_no_responsible" class="text-gray-700"></tbody>
+                                <tbody id="dashboard_pending_incidents" class="text-gray-700">
+                                    @foreach ($pending_incidents as $incident)
+                                    <tr>
+                                        <td>{{ $incident->id }}</td>
+                                        <td>{{ $incident->category->name }}</td>
+                                        <td>{{ $incident->severityFull }}</td>
+                                        <td>{{ $incident->id }}</td>
+                                        <td>{{ $incident->created_at }}</td>
+                                        <td>{{ $incident->titleShort }}</td>
+                                        <td>
+                                            <a href="" class="">Attend</a>
+                                        </td>
+                                    </tr>
+                                    @endforeach
+                                </tbody>
                             </table>
                         </div>
                     </div>
 
                     <div class="border border-green-600 rounded-lg shadow-lg">
                         <div class="bg-green-600 text-white p-4 rounded-t-lg">
-                            <h3 class="text-lg font-semibold">Incidents assigned to others</h3>
+                            <h3 class="text-lg font-semibold">Incidents reported by me</h3>
                         </div>
                         <div class="p-4">
                             <table class="table-auto border-collapse border border-gray-300 w-full">
@@ -66,10 +91,22 @@
                                         <th class="border border-gray-300 px-4 py-2">Severity</th>
                                         <th class="border border-gray-300 px-4 py-2">Status</th>
                                         <th class="border border-gray-300 px-4 py-2">Creation Date</th>
-                                        <th class="border border-gray-300 px-4 py-2">Summary</th>
+                                        <th class="border border-gray-300 px-4 py-2">Title</th>
                                     </tr>
                                 </thead>
-                                <tbody id="dashboard_to_others" class="text-gray-700"></tbody>
+                                <tbody id="dashboard_by_me" class="text-gray-700">
+                                    @foreach ($pending_incidents as $incident)
+                                        <tr>
+                                            <td>{{ $incident->id }}</td>
+                                            <td>{{ $incident->category->name }}</td>
+                                            <td>{{ $incident->severityFull }}</td>
+                                            <td>{{ $incident->id }}</td>
+                                            <td>{{ $incident->created_at }}</td>
+                                            <td>{{ $incident->titleShort }}</td>
+                                            <td>{{ $incident->support_id }}</td>
+                                        </tr>
+                                    @endforeach
+                                </tbody>
                             </table>
                         </div>
                     </div>
