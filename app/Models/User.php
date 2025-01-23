@@ -78,6 +78,13 @@ class User extends Authenticatable
         );        
     }
 
+    protected function isSupport(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => $this->role == 1,
+        );
+    }
+
     protected function isClient(): Attribute
     {
         return Attribute::make(

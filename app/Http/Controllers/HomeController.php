@@ -13,19 +13,21 @@ class HomeController extends Controller
         $user = auth()->user();
         $selected_project_id = $user->selected_project_id;
 
-        $my_incidents = Incident::where('project_id', $selected_project_id)
-                    ->where('support_id', $user->id)->get();
+        $my_incidents = [];
+        $projectUser = null;
+        $pending_incidents = [];
 
-        $projectUser = ProjectUser::where('project_id', $selected_project_id)
-                                        ->where('user_id', $user->id)->first();
+        if ($user->isSupport) {
+            $my_incidents = Incident::where('project_id', $selected_project_id)->where('support_id', $user->id)->get();
 
-        $pending_incidents = Incident::where('support_id', null)
-                                        ->where('level_id', $projectUser->level_id)->get();
+            $projectUser = ProjectUser::where('project_id', $selected_project_id)->where('user_id', $user->id)->first();
 
-        $incidents_by_me = Incident::where('client_id', user()->id)
-                                        ->where('project_id', $selected_project_id)->get();
+            $pending_incidents = Incident::where('support_id', null)->where('level_id', $projectUser->level_id)->get();
+        }
 
-        return view('dashboard')->with(compact('my_incidents'));
+        $incidents_by_me = Incident::where('client_id', $user->id)->where('project_id', $selected_project_id)->get();
+
+        return view('dashboard')->with(compact('my_incidents', 'pending_incidents', 'incidents_by_me'));
     }
 
     public function selectProject($id) {

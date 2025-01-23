@@ -9,7 +9,8 @@
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6 text-gray-900">
-
+                    
+                    @if (auth()->user()->isSupport)
                     <div class="border border-green-600 rounded-lg shadow-lg">
                         <div class="bg-green-600 text-white p-4 rounded-t-lg">
                             <h3 class="text-lg font-semibold">Incidents assigned to me</h3>
@@ -77,6 +78,7 @@
                             </table>
                         </div>
                     </div>
+                    @endif
 
                     <div class="border border-green-600 rounded-lg shadow-lg">
                         <div class="bg-green-600 text-white p-4 rounded-t-lg">
@@ -95,15 +97,15 @@
                                     </tr>
                                 </thead>
                                 <tbody id="dashboard_by_me" class="text-gray-700">
-                                    @foreach ($pending_incidents as $incident)
+                                    @foreach ($incidents_by_me as $incident)
                                         <tr>
                                             <td>{{ $incident->id }}</td>
-                                            <td>{{ $incident->category->name }}</td>
+                                            <td>{{ $incident->categoryName }}</td>
                                             <td>{{ $incident->severityFull }}</td>
                                             <td>{{ $incident->id }}</td>
                                             <td>{{ $incident->created_at }}</td>
                                             <td>{{ $incident->titleShort }}</td>
-                                            <td>{{ $incident->support_id }}</td>
+                                            <td>{{ $incident->support_id ?: 'Unassigned' }}</td>
                                         </tr>
                                     @endforeach
                                 </tbody>

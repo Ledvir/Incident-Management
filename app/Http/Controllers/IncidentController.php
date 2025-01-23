@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Category;
 use App\Models\Incident;
+use App\Models\Project;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
@@ -49,8 +50,13 @@ class IncidentController extends Controller
         $incident->description = $request->description;
         $incident->severity = $request->severity;
         $incident->title = $request->title;
-        $incident->client_id = auth()->user()->id;
- 
+
+        $user = auth()->user();
+
+        $incident->client_id = $user->id;
+        $incident->project_id = $user->selected_project_id;
+        $incident->level_id = Project::find($user->selected_project_id)->firstLevelId;
+
         $incident->save();
  
         return redirect('/report');
