@@ -8,11 +8,28 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Incident extends Model
 {
+    // Relationships
     public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class);
     }
 
+    public function project(): BelongsTo
+    {
+        return $this->belongsTo(Project::class);
+    }
+
+    public function support(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'support_id');
+    }
+
+    public function client(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'client_id');
+    }
+
+    // Accessors
     protected function SeverityFull(): Attribute
     {
         return Attribute::make(
@@ -34,7 +51,7 @@ class Incident extends Model
         );
     }
 
-    protected function getTitleShort(): Attribute
+    protected function titleShort(): Attribute
     {
         return Attribute::make(
             get: fn () => mb_strimwidth($this->title, 0, 20, '...'),
@@ -49,6 +66,36 @@ class Incident extends Model
                     return $this->category->name;
                 }
                 return "General";
+            },
+        );
+    }
+
+    // Support name
+    protected function supportName(): Attribute
+    {
+        return Attribute::make(
+            get: function () {
+                if ($this->support) {
+                    return $this->support->name;
+                }
+                return "Unassigned";
+            },
+        );
+    }
+
+    protected function state(): Attribute
+    {
+        return Attribute::make(
+            get: function () {
+                if ($this->active == 0) {
+                    return 'Solved';
+                }
+
+                if ($this->support_id) {
+                    return 'Assigned';
+                }
+
+                return "Pending";
             },
         );
     }

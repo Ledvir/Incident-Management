@@ -9,7 +9,7 @@
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6 text-gray-900">
-                    
+
                     @if (auth()->user()->isSupport)
                     <div class="border border-green-600 rounded-lg shadow-lg">
                         <div class="bg-green-600 text-white p-4 rounded-t-lg">
@@ -29,14 +29,16 @@
                                 </thead>
                                 <tbody id="dashboard_my_incidents" class="text-gray-700">
                                     @foreach($my_incidents as $incident)
-                                        <tr>
-                                            <td>{{ $incident->id }}</td>
-                                            <td>{{ $incident->category->name }}</td>
-                                            <td>{{ $incident->severityFull }}</td>
-                                            <td>{{ $incident->id }}</td>
-                                            <td>{{ $incident->created_at }}</td>
-                                            <td>{{ $incident->titleShort }}</td>
-                                        </tr>
+                                    <tr>
+                                        <td>
+                                            <a href="/see/{{ $incident->id }}">{{ $incident->id }}</a>
+                                        </td>
+                                        <td>{{ $incident->category->name }}</td>
+                                        <td>{{ $incident->severityFull }}</td>
+                                        <td>{{ $incident->state }}</td>
+                                        <td>{{ $incident->created_at }}</td>
+                                        <td>{{ $incident->titleShort }}</td>
+                                    </tr>
                                     @endforeach
                                 </tbody>
                             </table>
@@ -63,10 +65,12 @@
                                 <tbody id="dashboard_pending_incidents" class="text-gray-700">
                                     @foreach ($pending_incidents as $incident)
                                     <tr>
-                                        <td>{{ $incident->id }}</td>
+                                        <td>
+                                            <a href="/see/{{ $incident->id }}">{{ $incident->id }}</a>
+                                        </td>
                                         <td>{{ $incident->category->name }}</td>
                                         <td>{{ $incident->severityFull }}</td>
-                                        <td>{{ $incident->id }}</td>
+                                        <td>{{ $incident->state }}</td>
                                         <td>{{ $incident->created_at }}</td>
                                         <td>{{ $incident->titleShort }}</td>
                                         <td>
@@ -98,15 +102,17 @@
                                 </thead>
                                 <tbody id="dashboard_by_me" class="text-gray-700">
                                     @foreach ($incidents_by_me as $incident)
-                                        <tr>
-                                            <td>{{ $incident->id }}</td>
-                                            <td>{{ $incident->categoryName }}</td>
-                                            <td>{{ $incident->severityFull }}</td>
-                                            <td>{{ $incident->id }}</td>
-                                            <td>{{ $incident->created_at }}</td>
-                                            <td>{{ $incident->titleShort }}</td>
-                                            <td>{{ $incident->support_id ?: 'Unassigned' }}</td>
-                                        </tr>
+                                    <tr>
+                                        <td>
+                                            <a href="/see/{{ $incident->id }}">{{ $incident->id }}</a>
+                                        </td>
+                                        <td>{{ $incident->categoryName }}</td>
+                                        <td>{{ $incident->severityFull }}</td>
+                                        <td>{{ $incident->state }}</td>
+                                        <td>{{ $incident->created_at }}</td>
+                                        <td>{{ $incident->titleShort }}</td>
+                                        <td>{{ $incident->support_id ?: 'Unassigned' }}</td>
+                                    </tr>
                                     @endforeach
                                 </tbody>
                             </table>

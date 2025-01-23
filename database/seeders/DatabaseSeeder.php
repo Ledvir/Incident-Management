@@ -25,6 +25,9 @@ class DatabaseSeeder extends Seeder
             ProjectSeeder::class,
             CategorySeeder::class,
             LevelSeeder::class,
+            SupportSeeder::class,
+            ProjectUserSeeder::class,
+            IncidentSeeder::class,
         ]);
     }
 }

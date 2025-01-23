@@ -38,6 +38,7 @@ Route::get('/select/project/{id}', [HomeController::class, 'selectProject'])->mi
 
 Route::get('/report', [IncidentController::class, 'create'])->middleware('auth')->name('report');
 Route::post('/report', [IncidentController::class, 'store'])->middleware('auth');
+Route::get('/see/{id}', [IncidentController::class, 'show'])->middleware('auth');
 
 Route::middleware([Admin::class])->group(function () {
     // User

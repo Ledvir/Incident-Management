@@ -26,7 +26,7 @@ class IncidentController extends Controller
         // $project = Project::find(1);
         // $categories = $project->categories;
         $categories = Category::where('project_id', 1)->get();
-        return view('report')->with(compact('categories'));
+        return view('incidents.create')->with(compact('categories'));
     }
 
     /**
@@ -65,9 +65,11 @@ class IncidentController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Incident $incident)
+    public function show($id)
     {
-        //
+        $incident = Incident::findOrFail($id);
+
+        return view('incidents.show')->with(compact('incident'));
     }
 
     /**

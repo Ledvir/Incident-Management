@@ -16,17 +16,11 @@ class UserSeeder extends Seeder
     {
         DB::table('users')->insert([
             [
-                'name' => 'Ledvir',
-                'email' => 'ledvir@example.com',
+                'name' => 'Admin',
+                'email' => 'admin@example.com',
                 'password' => Hash::make('12345678'),
                 'role' => 0,
-            ],
-            [
-                'name' => 'Support',
-                'email' => 'support@example.com',
-                'password' => Hash::make('12345678'),
-                'role' => 1,
-            ],
+            ],            
             [
                 'name' => 'Client',
                 'email' => 'client@example.com',
