@@ -95,4 +95,24 @@ class IncidentController extends Controller
     {
         //
     }
+
+    public function attend()
+    {
+        //
+    }
+
+    public function solve()
+    {
+        //
+    }
+
+    public function open()
+    {
+        //
+    }
+
+    public function derive()
+    {
+        //
+    }
 }

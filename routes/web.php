@@ -39,6 +39,11 @@ Route::get('/select/project/{id}', [HomeController::class, 'selectProject'])->mi
 Route::get('/report', [IncidentController::class, 'create'])->middleware('auth')->name('report');
 Route::post('/report', [IncidentController::class, 'store'])->middleware('auth');
 Route::get('/see/{id}', [IncidentController::class, 'show'])->middleware('auth');
+Route::get('/incidence/{id}/attend', [IncidentController::class, 'attend'])->middleware('auth');
+Route::get('/incidence/{id}/solve', [IncidentController::class, 'solve'])->middleware('auth');
+Route::get('/incidence/{id}/open', [IncidentController::class, 'open'])->middleware('auth');
+Route::get('/incidence/{id}/edit', [IncidentController::class, 'edit'])->middleware('auth');
+Route::get('/incidence/{id}/derive', [IncidentController::class, 'derive'])->middleware('auth');
 
 Route::middleware([Admin::class])->group(function () {
     // User

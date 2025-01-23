@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
+use App\Models\Project;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -51,12 +52,15 @@ class AuthenticatedSessionController extends Controller
     {
         $user = auth()->user();
 
-        if ($user->is_admin || $user->is_client) {
-            return;
-        }
-
         if (! $user->selected_project_id) {
-            $user->selected_project_id = $user->projects->first()->id;
+            if ($user->is_admin || $user->is_client) {
+                $user->selected_project_id = Project::first()->id;
+            } else {
+                // Support
+                // What if the support user is not associated with any project?
+                $user->selected_project_id = $user->projects->first()->id;                
+            }
+
             $user->save();
         }
     }

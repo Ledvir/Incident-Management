@@ -62,8 +62,25 @@
                         </tbody>
                     </table>
 
-                    <div class="flex items-center gap-4">
-                        <x-primary-button>{{ __('Address incident') }}</x-primary-button>            
+                    <div class="mt-6">
+
+                        @if ($incident->support_id == null && $incident->active)                    
+                            <a href="/incidence/{{ $incident->id }}/attend" class="bg-blue-500 hover:bg-blue-600 text-white font-medium text-sm px-3 py-1 rounded">Address Incident</a>
+                        @endif
+
+                        @if (auth()->user()->id == $incident->client_id)
+                            @if($incident->active)
+                                <a href="/incidence/{{ $incident->id }}/solve" class="bg-teal-500 hover:bg-teal-600 text-white font-medium text-sm px-3 py-1 rounded">Mark as resolved</a>
+                            @else
+                                <a href="/incidence/{{ $incident->id }}/open"  class="bg-teal-500 hover:bg-teal-600 text-white font-medium text-sm px-3 py-1 rounded">Reopen Incident</a >                        
+                            @endif
+                        @endif
+
+                        <a href="/incidence/{{ $incident->id }}/edit" class="bg-green-500 hover:bg-green-600 text-white font-medium text-sm px-3 py-1 rounded">Edit incident</a>
+
+                        @if (auth()->user()->id == $incident->support_id && $incident->active)
+                            <a href="/incidence/{{ $incident->id }}/derive" class="bg-red-500 hover:bg-red-600 text-white font-medium text-sm px-3 py-1 rounded">Move to the next level</a>                        
+                        @endif
                     </div>
 
                 </div>

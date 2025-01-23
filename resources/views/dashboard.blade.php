@@ -98,6 +98,7 @@
                                         <th class="border border-gray-300 px-4 py-2">Status</th>
                                         <th class="border border-gray-300 px-4 py-2">Creation Date</th>
                                         <th class="border border-gray-300 px-4 py-2">Title</th>
+                                        <th class="border border-gray-300 px-4 py-2">Person in charge</th>
                                     </tr>
                                 </thead>
                                 <tbody id="dashboard_by_me" class="text-gray-700">
