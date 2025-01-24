@@ -9,6 +9,21 @@
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6 text-gray-900">
+                    @if (session('notification'))
+                        <div class="bg-green-100 border border-green-400 text-green-700 p-4 rounded">
+                            {{ session('notification') }}
+                        </div>
+                    @endif
+
+                    @if ($errors->any())
+                        <div class="bg-red-100 border border-red-400 text-red-700 p-4 rounded">
+                            <ul class="list-disc list-inside">
+                                @foreach ($errors->all() as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
 
                     <table class="border border-gray-300 border-collapse w-full">
                         <thead>
@@ -30,7 +45,7 @@
                         <thead>
                             <tr class="bg-gray-200">
                                 <td class="border border-gray-300 p-2">Assigned to</td>
-                                <td class="border border-gray-300 p-2">Visibility</td>
+                                <td class="border border-gray-300 p-2">Level</td>
                                 <td class="border border-gray-300 p-2">Status</td>
                                 <td class="border border-gray-300 p-2">Severity</td>
                             </tr>
@@ -38,7 +53,7 @@
                         <tbody>
                             <tr>
                                 <td class="border border-gray-300 p-2">{{ $incident->support_name }}</td>
-                                <td class="border border-gray-300 p-2">Public</td>
+                                <td class="border border-gray-300 p-2">{{ $incident->level->name }}</td>
                                 <td class="border border-gray-300 p-2">{{ $incident->state }}</td>
                                 <td class="border border-gray-300 p-2">{{ $incident->severity_full }}</td>
                             </tr>

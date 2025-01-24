@@ -77,7 +77,7 @@ class IncidentController extends Controller
      */
     public function edit(Incident $incident)
     {
-        //
+        $incident = Incident::findOrFail($id);
     }
 
     /**
@@ -96,23 +96,102 @@ class IncidentController extends Controller
         //
     }
 
-    public function attend()
+    public function attend($id)
     {
-        //
+        $user = auth()->user();
+
+        if (!$user->is_support) {
+            return back();
+        }
+
+        $incident = Incident::findOrFail($id);
+
+        // Is there a relationship between the user and the project?
+        $project_user = ProjectUser::where('project_id', $incident->project_id)->where('user_id', $user->id)->first();
+
+        if (!$project_user) {
+            return back();
+        }
+        
+        // Is the level the same?
+        if ($proyect_user->level_id != $incident->level_id) {
+            return back();
+        }
+
+        $incident->support_id = $user->id;
+        $incident->save();
+
+        return back();
     }
 
-    public function solve()
+    public function solve($id)
     {
-        //
+        $incident = Incident::findOrFail($id);
+
+        // Is the authenticated user the author of the incident?
+        if ($incident->client_id != auth()->user()->id) {
+            return back();
+        }
+
+        $incident->active = 0;
+        $incident->save();
+
+        return back();
     }
 
-    public function open()
+    public function open($id)
     {
-        //
+        $incident = Incident::findOrFail($id);
+        
+        // Is the authenticated user the author of the incident?
+        if ($incident->client_id != auth()->user()->id) {
+            return back();
+        }
+
+        $incident->active = 1;
+        $incident->save();
+
+        return back();
     }
 
-    public function derive()
+    public function derive($id)
     {
-        //
+        $incident = Incident::findOrFail($id);
+        $level_id = $incident->level_id;
+
+        $project = $incident->project;
+        $levels = $project->levels;
+
+        $next_level_id = $this->getNextLevelId($level_id, $levels);
+
+        if ($next_level_id) {
+            $incident->level_id = $next_level_id;
+            $incident->save();            
+            return back();
+        }
+
+        return back()->with('notification', 'It is not possible to derive because there is no next level.');        
+    }
+
+    public function getNextLevelId($level_id, $levels)
+    {
+        if (sizeof($levels) <= 1) {
+            return null;
+        }
+
+        $position = -1;
+        
+        for ($i=0; $i < sizeof($levels)-1; $i++) { 
+            if ($levels[$i]->id == $level_id) {
+                $position = $i;
+                break;
+            }
+        }
+
+        if ($position == -1) {
+            return null;
+        }
+
+        return $levels[$position+1]->id;
     }
 }

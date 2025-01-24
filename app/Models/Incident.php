@@ -19,6 +19,11 @@ class Incident extends Model
         return $this->belongsTo(Project::class);
     }
 
+    public function level(): BelongsTo
+    {
+        return $this->belongsTo(Level::class);
+    }
+
     public function support(): BelongsTo
     {
         return $this->belongsTo(User::class, 'support_id');
