@@ -68,8 +68,9 @@ class IncidentController extends Controller
     public function show($id)
     {
         $incident = Incident::findOrFail($id);
+        $messages = $incident->messages;
 
-        return view('incidents.show')->with(compact('incident'));
+        return view('incidents.show')->with(compact('incident', 'messages'));
     }
 
     /**

@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\ProjectUserController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\IncidentController;
+use App\Http\Controllers\MessageController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Middleware\Admin;
 use Illuminate\Support\Facades\Route;
@@ -36,6 +37,7 @@ Route::get('/report', function () {
 Route::get('/dashboard', [HomeController::class, 'index'])->middleware('auth')->name('dashboard');
 Route::get('/select/project/{id}', [HomeController::class, 'selectProject'])->middleware('auth');
 
+// Incident
 Route::get('/report', [IncidentController::class, 'create'])->middleware('auth')->name('report');
 Route::post('/report', [IncidentController::class, 'store'])->middleware('auth');
 
@@ -47,8 +49,10 @@ Route::get('/see/{id}', [IncidentController::class, 'show'])->middleware('auth')
 Route::get('/incidence/{id}/attend', [IncidentController::class, 'attend'])->middleware('auth');
 Route::get('/incidence/{id}/solve', [IncidentController::class, 'solve'])->middleware('auth');
 Route::get('/incidence/{id}/open', [IncidentController::class, 'open'])->middleware('auth');
-
 Route::get('/incidence/{id}/derive', [IncidentController::class, 'derive'])->middleware('auth');
+
+// Message
+Route::post('/messages', [MessageController::class, 'store'])->middleware('auth');
 
 Route::middleware([Admin::class])->group(function () {
     // User

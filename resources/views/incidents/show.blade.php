@@ -15,16 +15,6 @@
                         </div>
                     @endif
 
-                    @if ($errors->any())
-                        <div class="bg-red-100 border border-red-400 text-red-700 p-4 rounded">
-                            <ul class="list-disc list-inside">
-                                @foreach ($errors->all() as $error)
-                                    <li>{{ $error }}</li>
-                                @endforeach
-                            </ul>
-                        </div>
-                    @endif
-
                     <table class="border border-gray-300 border-collapse w-full">
                         <thead>
                             <tr class="bg-gray-200">
@@ -99,6 +89,7 @@
 
                 </div>
             </div>
-        </div>
+            @include('layouts.chat')
+        </div>        
     </div>
 </x-app-layout>

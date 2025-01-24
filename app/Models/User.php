@@ -63,6 +63,18 @@ class User extends Authenticatable
     }
 
     // Accessors
+    protected function avatarPath(): Attribute
+    {
+        return Attribute::make(
+            get: function () {
+                if ($this->isClient) {
+                    return '/images/client.png';
+                }
+                return '/images/support.png';
+            },
+        );
+    }
+
     public function listOfProjects(): Attribute
     {
         return Attribute::make(
