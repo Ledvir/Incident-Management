@@ -75,17 +75,39 @@ class IncidentController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Incident $incident)
+    public function edit($id)
     {
         $incident = Incident::findOrFail($id);
+        $categories = $incident->project->categories;
+
+        return view('incidents.edit')->with(compact('incident', 'categories'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Incident $incident)
+    public function update(Request $request, $id)
     {
-        //
+        $validated = $request->validate([
+            'category_id' => 'nullable|exists:categories,id',
+            'severity' => [
+                'required',
+                Rule::in(['M', 'N', 'H']),
+            ],
+            'title' => 'required|min:5',
+            'description' => 'required|min:15',
+        ]);        
+
+        $incident = Incident::findOrFail($id);
+ 
+        $incident->category_id = $request->category_id;
+        $incident->description = $request->description;
+        $incident->severity = $request->severity;
+        $incident->title = $request->title;
+
+        $incident->save();
+ 
+        return redirect("/see/$id");
     }
 
     /**
@@ -166,6 +188,7 @@ class IncidentController extends Controller
 
         if ($next_level_id) {
             $incident->level_id = $next_level_id;
+            $incident->support_id = null;
             $incident->save();            
             return back();
         }
